@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0b0f19" />
+    <meta name="theme-color" content="#070a0f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
@@ -422,6 +422,41 @@
       .weather-lowbat {
         box-shadow: inset 0 3px 0 0 rgba(244, 63, 94, 0.55);
       }
+      .weather-winter {
+        box-shadow: inset 0 0 65px rgba(186, 230, 253, 0.14);
+      }
+      .water-droplet {
+        position: absolute;
+        width: 6px;
+        height: 11px;
+        border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+        background: linear-gradient(
+          180deg,
+          rgba(224, 242, 254, 0.14) 0%,
+          rgba(125, 211, 252, 0.78) 65%,
+          rgba(186, 230, 253, 0.96) 100%
+        );
+        box-shadow: 0 0 6px rgba(125, 211, 252, 0.35);
+        pointer-events: none;
+        animation: waterDropletFall linear infinite;
+      }
+      @keyframes waterDropletFall {
+        0% {
+          transform: translate3d(0, -24px, 0) scaleY(1);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.88;
+        }
+        85% {
+          opacity: 0.88;
+        }
+        100% {
+          transform: translate3d(-10px, 105vh, 0) scaleY(1.15);
+          opacity: 0;
+        }
+      }
+
 
       .light-ui .received-bubble {
         background: rgba(255, 255, 255, 0.94) !important;
@@ -1962,6 +1997,89 @@
         z-index: 5;
         background: transparent;
       }
+    
+      /* Modern theme-aware chat surfaces and premium typing indicator */
+      #appShell {
+        --chat-outgoing: linear-gradient(135deg, #f43f5e 0%, #ec4899 48%, #6366f1 100%);
+        --chat-incoming: rgba(255,255,255,.075);
+        --chat-incoming-border: rgba(255,255,255,.15);
+        --chat-incoming-text: #f1f5f9;
+        --chat-accent: #fb7185;
+      }
+      .chat-bubble-sent {
+        background: var(--chat-outgoing) !important;
+        color: #fff !important;
+        border: 1px solid rgba(255,255,255,.2);
+        box-shadow: 0 9px 24px color-mix(in srgb, var(--chat-accent) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.22);
+        backdrop-filter: blur(14px);
+      }
+      .received-bubble {
+        background: var(--chat-incoming) !important;
+        color: var(--chat-incoming-text) !important;
+        border: 1px solid var(--chat-incoming-border) !important;
+        box-shadow: 0 8px 22px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.06) !important;
+        backdrop-filter: blur(18px) saturate(135%);
+      }
+      .chat-bubble-sent, .received-bubble {
+        border-radius: 21px !important;
+        padding: 11px 14px !important;
+        line-height: 1.48;
+        overflow-wrap: anywhere;
+        transition: transform .16s ease, box-shadow .2s ease;
+      }
+      .chat-bubble-sent { border-bottom-right-radius: 7px !important; }
+      .received-bubble { border-bottom-left-radius: 7px !important; }
+      .chat-bubble-sent:active, .received-bubble:active { transform: scale(.992); }
+      .light-ui .received-bubble {
+        background: var(--chat-incoming) !important;
+        color: var(--chat-incoming-text) !important;
+        border-color: var(--chat-incoming-border) !important;
+      }
+      .light-ui .chat-bubble-sent { color: #fff !important; }
+      #typingBar { padding-top: 7px !important; padding-bottom: 8px !important; }
+      #typingBar > div { gap: 9px !important; }
+      #typingBar > div > div {
+        gap: 4px !important; padding: 9px 12px !important;
+        border-radius: 16px !important;
+        background: color-mix(in srgb, var(--chat-accent) 12%, rgba(255,255,255,.06)) !important;
+        border: 1px solid color-mix(in srgb, var(--chat-accent) 32%, transparent) !important;
+        box-shadow: 0 5px 18px color-mix(in srgb, var(--chat-accent) 15%, transparent), inset 0 1px 0 rgba(255,255,255,.12);
+      }
+      .typing-dot {
+        width: 6px !important; height: 6px !important; border-radius: 50% !important;
+        background: var(--chat-accent) !important;
+        box-shadow: 0 0 9px color-mix(in srgb, var(--chat-accent) 75%, transparent);
+        animation: typingOrbit 1.15s cubic-bezier(.4,0,.2,1) infinite !important;
+      }
+      .typing-dot:nth-child(2) { animation-delay: .16s !important; }
+      .typing-dot:nth-child(3) { animation-delay: .32s !important; }
+      @keyframes typingOrbit {
+        0%, 65%, 100% { transform: translateY(0) scale(.72); opacity: .52; }
+        32% { transform: translateY(-5px) scale(1.18); opacity: 1; }
+      }
+      #typingLabel { color: color-mix(in srgb, var(--chat-accent) 78%, white) !important; font-weight: 600; letter-spacing: .01em; }
+      .theme-preset-card {
+        display:flex; flex-direction:column; gap:6px; min-width:0; text-align:left;
+        padding:9px; border-radius:16px; border:1px solid rgba(255,255,255,.12);
+        background:rgba(255,255,255,.045); color:#f8fafc;
+        transition:transform .16s ease, border-color .16s ease, background .16s ease;
+      }
+      .theme-preset-card:active { transform:scale(.97); }
+      .theme-preset-card:hover { border-color:color-mix(in srgb,var(--preview-a) 65%,transparent); background:rgba(255,255,255,.08); }
+      .theme-preview-swatch {
+        display:block; height:29px; border-radius:10px;
+        background:linear-gradient(115deg,var(--preview-a),var(--preview-b));
+        box-shadow:0 4px 13px color-mix(in srgb,var(--preview-a) 28%,transparent);
+      }
+      .theme-preset-name { font-size:11px; font-weight:750; line-height:1.2; }
+      .theme-preset-caption { font-size:9px; color:rgba(203,213,225,.7); }
+      #extraThemeGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+      @media(max-width:360px) { #extraThemeGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media(prefers-reduced-motion:reduce) {
+        .typing-dot, .animate-bubble { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+        .chat-bubble-sent, .received-bubble { transition:none !important; }
+      }
+
     </style>
     <style>
       @keyframes pomiLoveScreenShake {
@@ -2094,9 +2212,82 @@
         z-index: 210;
       }
     </style>
+    <style id="pomiModernUiOverrides">
+      :root {
+        --bg-primary: #070a0f;
+        --bg-surface: rgba(13, 20, 32, 0.80);
+        --accent-emerald: #10b981;
+        --accent-cyan: #22d3ee;
+        --accent-amber: #f59e0b;
+      }
+
+      html,
+      body {
+        background-color: #070a0f !important;
+        color: #f1f5f9;
+      }
+
+      @keyframes splashBarFill {
+        0% { width: 6%; }
+        65% { width: 82%; }
+        100% { width: 100%; }
+      }
+
+      /* Modern Glass Panels & Modals */
+      .glass-panel {
+        background: rgba(12, 19, 31, 0.78) !important;
+        backdrop-filter: blur(22px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+        border-color: rgba(255, 255, 255, 0.09) !important;
+      }
+
+      .glass-modal {
+        background: linear-gradient(
+          165deg,
+          rgba(16, 24, 38, 0.96) 0%,
+          rgba(8, 12, 20, 0.98) 100%
+        ) !important;
+        backdrop-filter: blur(26px) saturate(170%) !important;
+        -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+        border-color: rgba(16, 185, 129, 0.22) !important;
+        box-shadow:
+          0 25px 60px -15px rgba(0, 0, 0, 0.75),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.08) !important;
+      }
+
+      /* Modern Aurora Default Chat Theme */
+      .theme-midnight-rose {
+        background:
+          radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.18), transparent 46%),
+          radial-gradient(circle at 88% 82%, rgba(6, 182, 212, 0.17), transparent 46%),
+          radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.06), transparent 62%),
+          linear-gradient(180deg, #070a0f 0%, #0d1524 100%) !important;
+      }
+
+      /* Cleaner Touch-Friendly Inputs & Buttons */
+      .key-btn:hover {
+        background: rgba(16, 185, 129, 0.12) !important;
+        border-color: rgba(16, 185, 129, 0.38) !important;
+      }
+
+      #messageInput,
+      input[type="text"],
+      textarea {
+        border-radius: 16px !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+      }
+
+      #messageInput:focus,
+      input[type="text"]:focus,
+      textarea:focus {
+        border-color: rgba(16, 185, 129, 0.55) !important;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14) !important;
+        outline: none !important;
+      }
+    </style>
   </head>
   <body
-    class="w-full h-[100dvh] overflow-hidden bg-[#0b0f19] text-slate-100 select-none"
+    class="w-full h-[100dvh] overflow-hidden bg-[#070a0f] text-slate-100 select-none"
   >
     <div id="privacyShield" role="status" aria-live="polite">
       <div>
@@ -2725,14 +2916,15 @@
       </footer>
     </div>
 
-    <!-- 3-Second Splash Screen -->
+    <!-- 3-Second Modern Splash Screen -->
     <div
       id="splashScreen"
-      class="fixed inset-0 z-50 w-full h-[100dvh] flex flex-col items-center justify-center bg-gradient-to-b from-[#0b0f19] via-[#11182c] to-[#090d16] px-6"
+      class="fixed inset-0 z-50 w-full h-[100dvh] flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_35%,rgba(16,185,129,0.18),transparent_55%),linear-gradient(180deg,#06090e_0%,#0b1220_55%,#06090e_100%)] px-6"
     >
       <div
-        class="splash-icon-box w-24 h-24 rounded-[28px] bg-white/[0.06] border border-white/15 flex items-center justify-center"
+        class="splash-icon-box relative w-24 h-24 rounded-[28px] bg-gradient-to-tr from-emerald-500/15 to-cyan-500/15 border border-emerald-400/30 shadow-[0_0_45px_rgba(16,185,129,0.28)] flex items-center justify-center"
       >
+        <div class="absolute inset-0 rounded-[28px] border border-emerald-400/35 animate-ping opacity-20"></div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 128 128"
@@ -2743,7 +2935,7 @@
             cy="74"
             r="24"
             fill="none"
-            stroke="#fb7185"
+            stroke="#10b981"
             stroke-width="7"
             class="splash-ring-stroke"
           />
@@ -2752,17 +2944,23 @@
             cy="54"
             r="24"
             fill="none"
-            stroke="#818cf8"
+            stroke="#22d3ee"
             stroke-width="7"
             class="splash-ring-stroke"
           />
         </svg>
       </div>
       <h1
-        class="splash-title-text mt-5 font-display text-2xl font-extrabold bg-gradient-to-r from-white via-rose-100 to-indigo-200 bg-clip-text text-transparent"
+        class="splash-title-text mt-5 font-display text-2xl font-extrabold tracking-wide bg-gradient-to-r from-emerald-200 via-teal-100 to-cyan-200 bg-clip-text text-transparent"
       >
         PomiLink
       </h1>
+      <p class="mt-1.5 text-xs font-medium text-slate-400 tracking-wider">
+        Private &bull; Fast &bull; Connected
+      </p>
+      <div class="w-44 h-1.5 bg-white/[0.08] rounded-full overflow-hidden mt-5 border border-white/10">
+        <div class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 rounded-full animate-[splashBarFill_2.6s_ease-in-out_forwards]"></div>
+      </div>
     </div>
 
     <div
@@ -3108,11 +3306,11 @@
         </header>
 
         <!-- Compact Mood & Sky Icon Strip -->
-        <div class="px-3 py-1 bg-slate-950/40 border-b border-white/5 shrink-0">
+        <div id="compactMoodWeatherStrip" class="hidden px-3 py-1 bg-slate-950/40 border-b border-white/5 shrink-0">
           <div
             class="w-full max-w-4xl mx-auto flex items-center justify-between gap-1.5 overflow-x-auto chat-scroll"
           >
-            <div class="flex items-center gap-1 shrink-0">
+            <div id="topMoodStripGroup" class="hidden flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 data-mood="✨"
@@ -3160,7 +3358,7 @@
               </button>
             </div>
 
-            <div class="flex items-center gap-1 shrink-0">
+            <div id="topWeatherStripGroup" class="hidden flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 data-weather="sunny"
@@ -3215,6 +3413,15 @@
               >
                 🔋
               </button>
+              <button
+                type="button"
+                data-weather="winter"
+                title="Winter"
+                onclick="setWeatherCanvas('winter')"
+                class="weather-chip w-7 h-7 rounded-full text-xs bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0"
+              >
+                ❄️
+              </button>
             </div>
           </div>
         </div>
@@ -3241,7 +3448,7 @@
         <!-- Daily Couple Prompt Card -->
         <div
           id="couplePromptBanner"
-          class="px-3.5 py-1.5 bg-gradient-to-r from-rose-500/10 via-purple-500/10 to-indigo-500/10 border-b border-white/10 shrink-0"
+          class="hidden px-3.5 py-1.5 bg-gradient-to-r from-rose-500/10 via-purple-500/10 to-indigo-500/10 border-b border-white/10 shrink-0"
         >
           <div
             class="w-full max-w-4xl mx-auto flex items-center justify-between gap-2 text-[11px]"
@@ -3361,6 +3568,19 @@
             class="w-full max-w-4xl mx-auto space-y-2.5 relative z-0"
           ></div>
         </main>
+
+        <!-- Floating Scroll-to-Down Button -->
+        <button
+          id="scrollDownBtn"
+          type="button"
+          onclick="scrollToBottomSmooth()"
+          aria-label="Scroll to latest messages"
+          class="hidden fixed bottom-24 right-4 sm:right-6 z-40 w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 shadow-[0_10px_28px_rgba(16,185,129,0.42)] border border-emerald-200/50 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </button>
 
         <!-- Typing Indicator -->
         <div
@@ -4901,6 +5121,46 @@
             </button>
           </div>
 
+          <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">🎛️ Independent Top Bar Features</span>
+              <span class="text-[10px] text-slate-400">Clean by default</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-200">😊 Mood Bar</span>
+              <button
+                type="button"
+                id="toggleMoodFeatureBtn"
+                onclick="setFeatureEnabled('mood', !isFeatureEnabled('mood'))"
+                class="px-2.5 py-1 rounded-xl bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-slate-300"
+              >
+                OFF
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-200">🌦️ Weather &amp; Winter / Droplets</span>
+              <button
+                type="button"
+                id="toggleWeatherFeatureBtn"
+                onclick="setFeatureEnabled('weather', !isFeatureEnabled('weather'))"
+                class="px-2.5 py-1 rounded-xl bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-slate-300"
+              >
+                OFF
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-200">💌 Random Question Prompt</span>
+              <button
+                type="button"
+                id="togglePromptFeatureBtn"
+                onclick="setFeatureEnabled('prompt', !isFeatureEnabled('prompt'))"
+                class="px-2.5 py-1 rounded-xl bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-slate-300"
+              >
+                OFF
+              </button>
+            </div>
+          </div>
+
           <button
             type="button"
             onclick="openSocialHub()"
@@ -5381,7 +5641,7 @@
             "
             class="w-full py-2.5 px-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 text-xs font-medium text-white text-left transition"
           >
-            🎨 Themes &amp; Wallpaper
+            🎨 Themes &amp; Wallpaper · 55+
           </button>
           <button
             type="button"
@@ -5498,7 +5758,7 @@
             class="flex items-center justify-between border-b border-white/10 pb-2"
           >
             <h3 class="font-display font-bold text-sm text-white">
-              Themes &amp; Wallpaper
+              Themes &amp; Wallpaper · 55+
             </h3>
             <button
               type="button"
@@ -5558,6 +5818,13 @@
             >
               Lattice Pattern
             </button>
+          </div>
+          <div class="pt-2">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <p class="text-[11px] font-bold text-slate-200">✨ 48 New Color Themes</p>
+              <span class="text-[9px] text-slate-400">Bubbles match theme</span>
+            </div>
+            <div id="extraThemeGrid"></div>
           </div>
           <input
             type="file"
@@ -6673,6 +6940,27 @@
         });
       }
 
+
+      // 48 additional curated color themes. Existing themes remain untouched.
+      const EXTRA_THEMES = [{"name": "Aurora Bloom", "class": "theme-plus-aurora-bloom", "a": "#8b5cf6", "b": "#ec4899", "bg": "#0b1020"}, {"name": "Cyber Lagoon", "class": "theme-plus-cyber-lagoon", "a": "#06b6d4", "b": "#6366f1", "bg": "#071a24"}, {"name": "Peach Nebula", "class": "theme-plus-peach-nebula", "a": "#fb7185", "b": "#f59e0b", "bg": "#24121b"}, {"name": "Mint Galaxy", "class": "theme-plus-mint-galaxy", "a": "#10b981", "b": "#22d3ee", "bg": "#071d1b"}, {"name": "Lavender Dream", "class": "theme-plus-lavender-dream", "a": "#a78bfa", "b": "#f0abfc", "bg": "#171126"}, {"name": "Solar Flare", "class": "theme-plus-solar-flare", "a": "#f97316", "b": "#facc15", "bg": "#241307"}, {"name": "Arctic Pulse", "class": "theme-plus-arctic-pulse", "a": "#38bdf8", "b": "#818cf8", "bg": "#071522"}, {"name": "Cherry Pixel", "class": "theme-plus-cherry-pixel", "a": "#e11d48", "b": "#c026d3", "bg": "#200914"}, {"name": "Emerald Aura", "class": "theme-plus-emerald-aura", "a": "#34d399", "b": "#84cc16", "bg": "#081c13"}, {"name": "Royal Amethyst", "class": "theme-plus-royal-amethyst", "a": "#7c3aed", "b": "#c084fc", "bg": "#140b28"}, {"name": "Rose Quartz", "class": "theme-plus-rose-quartz", "a": "#fb7185", "b": "#f9a8d4", "bg": "#24101a"}, {"name": "Blue Hour", "class": "theme-plus-blue-hour", "a": "#3b82f6", "b": "#60a5fa", "bg": "#081327"}, {"name": "Tropical Wave", "class": "theme-plus-tropical-wave", "a": "#14b8a6", "b": "#a3e635", "bg": "#071d1b"}, {"name": "Golden Hour", "class": "theme-plus-golden-hour", "a": "#f59e0b", "b": "#fb7185", "bg": "#211307"}, {"name": "Cosmic Violet", "class": "theme-plus-cosmic-violet", "a": "#8b5cf6", "b": "#3b82f6", "bg": "#100b25"}, {"name": "Candy Circuit", "class": "theme-plus-candy-circuit", "a": "#f472b6", "b": "#22d3ee", "bg": "#200c20"}, {"name": "Sakura Sky", "class": "theme-plus-sakura-sky", "a": "#f9a8d4", "b": "#93c5fd", "bg": "#1a1226"}, {"name": "Jade Mirage", "class": "theme-plus-jade-mirage", "a": "#059669", "b": "#2dd4bf", "bg": "#071b18"}, {"name": "Neon Orchid", "class": "theme-plus-neon-orchid", "a": "#d946ef", "b": "#818cf8", "bg": "#1c0926"}, {"name": "Coral Reef", "class": "theme-plus-coral-reef", "a": "#fb7185", "b": "#2dd4bf", "bg": "#1b101a"}, {"name": "Lemon Frost", "class": "theme-plus-lemon-frost", "a": "#eab308", "b": "#67e8f9", "bg": "#1b1a08"}, {"name": "Moonlit Iris", "class": "theme-plus-moonlit-iris", "a": "#6366f1", "b": "#e879f9", "bg": "#0d1025"}, {"name": "Mango Sunset", "class": "theme-plus-mango-sunset", "a": "#f97316", "b": "#ec4899", "bg": "#24100d"}, {"name": "Glacier Rose", "class": "theme-plus-glacier-rose", "a": "#7dd3fc", "b": "#fda4af", "bg": "#0c1825"}, {"name": "Forest Fairy", "class": "theme-plus-forest-fairy", "a": "#22c55e", "b": "#a3e635", "bg": "#091b10"}, {"name": "Electric Plum", "class": "theme-plus-electric-plum", "a": "#a855f7", "b": "#f43f5e", "bg": "#19091d"}, {"name": "Ocean Sapphire", "class": "theme-plus-ocean-sapphire", "a": "#0ea5e9", "b": "#2563eb", "bg": "#06172a"}, {"name": "Dreamy Lilac", "class": "theme-plus-dreamy-lilac", "a": "#c084fc", "b": "#f0abfc", "bg": "#1b1024"}, {"name": "Flamingo Pop", "class": "theme-plus-flamingo-pop", "a": "#f43f5e", "b": "#fb923c", "bg": "#210b13"}, {"name": "Aqua Stardust", "class": "theme-plus-aqua-stardust", "a": "#2dd4bf", "b": "#38bdf8", "bg": "#061b20"}, {"name": "Velvet Gold", "class": "theme-plus-velvet-gold", "a": "#d97706", "b": "#a855f7", "bg": "#1e1008"}, {"name": "Pink Thunder", "class": "theme-plus-pink-thunder", "a": "#ec4899", "b": "#6366f1", "bg": "#1e0b1c"}, {"name": "Blueberry Milk", "class": "theme-plus-blueberry-milk", "a": "#818cf8", "b": "#c4b5fd", "bg": "#11142a"}, {"name": "Spring Meadow", "class": "theme-plus-spring-meadow", "a": "#4ade80", "b": "#facc15", "bg": "#0b1b0c"}, {"name": "Deep Space", "class": "theme-plus-deep-space", "a": "#4338ca", "b": "#7c3aed", "bg": "#08091d"}, {"name": "Peony Glow", "class": "theme-plus-peony-glow", "a": "#f472b6", "b": "#c084fc", "bg": "#1e0c20"}, {"name": "Citrus Splash", "class": "theme-plus-citrus-splash", "a": "#84cc16", "b": "#f97316", "bg": "#171b08"}, {"name": "Twilight Teal", "class": "theme-plus-twilight-teal", "a": "#0d9488", "b": "#818cf8", "bg": "#071718"}, {"name": "Ruby Stardust", "class": "theme-plus-ruby-stardust", "a": "#e11d48", "b": "#f59e0b", "bg": "#1d080d"}, {"name": "Cloudberry", "class": "theme-plus-cloudberry", "a": "#fda4af", "b": "#fcd34d", "bg": "#21151b"}, {"name": "Opal Breeze", "class": "theme-plus-opal-breeze", "a": "#67e8f9", "b": "#c4b5fd", "bg": "#091722"}, {"name": "Mystic Moss", "class": "theme-plus-mystic-moss", "a": "#65a30d", "b": "#14b8a6", "bg": "#101a0b"}, {"name": "Starfire", "class": "theme-plus-starfire", "a": "#f43f5e", "b": "#fbbf24", "bg": "#200c10"}, {"name": "Polar Aurora", "class": "theme-plus-polar-aurora", "a": "#22d3ee", "b": "#a78bfa", "bg": "#081321"}, {"name": "Bubblegum Haze", "class": "theme-plus-bubblegum-haze", "a": "#fb7185", "b": "#60a5fa", "bg": "#1b1020"}, {"name": "Infinite Indigo", "class": "theme-plus-infinite-indigo", "a": "#4f46e5", "b": "#06b6d4", "bg": "#090d22"}, {"name": "Blush Eclipse", "class": "theme-plus-blush-eclipse", "a": "#e879f9", "b": "#fb7185", "bg": "#1d0b1c"}, {"name": "Luminous Lagoon", "class": "theme-plus-luminous-lagoon", "a": "#2dd4bf", "b": "#a78bfa", "bg": "#081a20"}];
+      const EXTRA_THEME_CLASSES = EXTRA_THEMES.map((theme) => theme.class);
+      function renderExtraThemes() {
+        const grid = document.getElementById("extraThemeGrid");
+        if (!grid || grid.dataset.ready === "1") return;
+        grid.dataset.ready = "1";
+        EXTRA_THEMES.forEach((theme) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "theme-preset-card";
+          button.style.setProperty("--preview-a", theme.a);
+          button.style.setProperty("--preview-b", theme.b);
+          button.innerHTML = `<span class="theme-preview-swatch"></span><span class="theme-preset-name">${theme.name}</span><span class="theme-preset-caption">Chat color matched</span>`;
+          button.setAttribute("aria-label", "Apply " + theme.name + " theme");
+          button.addEventListener("click", () => applyTheme(theme.class));
+          grid.appendChild(button);
+        });
+      }
+
       const ALL_THEMES = [
         "theme-midnight-rose",
         "theme-ocean-mist",
@@ -6682,6 +6970,7 @@
         "theme-dot-pattern",
         "theme-lattice-pattern",
         "theme-custom-wallpaper",
+        ...EXTRA_THEME_CLASSES,
       ];
 
       const LIGHT_THEMES = ["theme-daylight-cloud", "theme-sunny-peach"];
@@ -6689,6 +6978,7 @@
         "weather-sunny",
         "weather-rain",
         "weather-flower",
+        "weather-winter",
         "weather-night",
         "weather-lowbat",
       ];
@@ -7094,11 +7384,70 @@
         syncFocusSettingsUI();
       }
 
+      const FEATURE_TOGGLE_KEYS = {
+        mood: "pomilink_independent_mood_v1",
+        weather: "pomilink_independent_weather_v1",
+        prompt: "pomilink_independent_prompt_v1",
+      };
+
+      function isFeatureEnabled(featureName) {
+        const key = FEATURE_TOGGLE_KEYS[featureName];
+        if (!key) return false;
+        return localStorage.getItem(key) === "true";
+      }
+
+      function setFeatureEnabled(featureName, enabled) {
+        const key = FEATURE_TOGGLE_KEYS[featureName];
+        if (!key) return;
+        localStorage.setItem(key, enabled ? "true" : "false");
+        syncIndependentFeaturesUI();
+      }
+
+      function syncIndependentFeaturesUI() {
+        const moodOn = isFeatureEnabled("mood");
+        const weatherOn = isFeatureEnabled("weather");
+        const promptOn = isFeatureEnabled("prompt");
+
+        const strip = document.getElementById("compactMoodWeatherStrip");
+        const moodGroup = document.getElementById("topMoodStripGroup");
+        const weatherGroup = document.getElementById("topWeatherStripGroup");
+        const promptBanner = document.getElementById("couplePromptBanner");
+
+        if (moodGroup) moodGroup.classList.toggle("hidden", !moodOn);
+        if (weatherGroup) weatherGroup.classList.toggle("hidden", !weatherOn);
+        if (strip) strip.classList.toggle("hidden", !moodOn && !weatherOn);
+        if (promptBanner) promptBanner.classList.toggle("hidden", !promptOn);
+
+        if (!weatherOn) {
+          const layer = document.getElementById("chatWeatherLayer");
+          if (layer) layer.innerHTML = "";
+          const shell = document.getElementById("appShell") || document.body;
+          shell.classList.remove(...WEATHER_CLASSES);
+        } else if (typeof applyWeatherCanvas === "function") {
+          applyWeatherCanvas(weatherCanvas);
+        }
+
+        const btnMap = [
+          ["toggleMoodFeatureBtn", moodOn],
+          ["toggleWeatherFeatureBtn", weatherOn],
+          ["togglePromptFeatureBtn", promptOn],
+        ];
+        btnMap.forEach(([id, active]) => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          btn.textContent = active ? "ON" : "OFF";
+          btn.className = active
+            ? "px-2.5 py-1 rounded-xl bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-semibold text-emerald-200"
+            : "px-2.5 py-1 rounded-xl bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-slate-300";
+        });
+      }
+
       function renderChatWeatherEffect() {
         const layer = document.getElementById("chatWeatherLayer");
         const box = document.getElementById("messagesBox");
         if (!layer || !box) return;
         layer.innerHTML = "";
+        if (!isFeatureEnabled("weather")) return;
         const width = Math.max(240, box.clientWidth || 320);
         if (weatherCanvas === "sunny") {
           const ray = document.createElement("div");
@@ -7111,18 +7460,34 @@
             layer.appendChild(glow);
           }
         } else if (weatherCanvas === "rain") {
-          for (let i = 0; i < 95; i++) {
-            const drop = document.createElement("i");
-            drop.className = "weather-particle";
-            drop.textContent = "╱";
-            drop.style.cssText = `left:${Math.random() * width}px;top:${-30 - Math.random() * 600}px;color:#7dd3fc;font-size:${12 + Math.random() * 12}px;opacity:${0.35 + Math.random() * 0.55};animation:chatRainFall ${0.55 + Math.random() * 0.8}s linear ${Math.random() * 2}s infinite`;
-            layer.appendChild(drop);
+          for (let i = 0; i < 42; i++) {
+            const droplet = document.createElement("div");
+            droplet.className = "weather-particle water-droplet";
+            droplet.style.left = `${Math.random() * width}px`;
+            droplet.style.top = `${-20 - Math.random() * 260}px`;
+            droplet.style.animationDuration = `${0.65 + Math.random() * 0.55}s`;
+            droplet.style.animationDelay = `${Math.random() * 1.4}s`;
+            layer.appendChild(droplet);
           }
           const cloud = document.createElement("div");
           cloud.textContent = "☁️";
           cloud.style.cssText =
             "position:absolute;right:12px;top:12px;font-size:46px;opacity:.2;animation:chatCloudDrift 8s ease-in-out infinite";
           layer.appendChild(cloud);
+        } else if (weatherCanvas === "winter") {
+          const flakes = ["❄️", "❅", "❆"];
+          for (let i = 0; i < 36; i++) {
+            const flake = document.createElement("span");
+            flake.className = "weather-particle";
+            flake.textContent = flakes[i % flakes.length];
+            const size = 11 + Math.random() * 11;
+            flake.style.cssText = `left:${Math.random() * width}px;top:${-30 - Math.random() * 550}px;color:#e0f2fe;font-size:${size}px;opacity:${0.48 + Math.random() * 0.45};animation:chatFlowerFall ${5 + Math.random() * 5}s linear ${Math.random() * 6}s infinite`;
+            layer.appendChild(flake);
+          }
+          const frostShade = document.createElement("div");
+          frostShade.style.cssText =
+            "position:absolute;inset:0;height:100vh;background:linear-gradient(180deg,rgba(186,230,253,.10),rgba(15,23,42,.04));pointer-events:none";
+          layer.appendChild(frostShade);
         } else if (weatherCanvas === "flower") {
           const petals = ["🌸", "🌼", "🌺", "💮", "🌷"];
           for (let i = 0; i < 72; i++) {
@@ -7187,6 +7552,7 @@
         renderChatWeatherEffect();
       }
       function setWeatherCanvas(w) {
+        if (!isFeatureEnabled("weather")) return;
         applyWeatherCanvas(w);
         if (weatherRef) weatherRef.set(weatherCanvas);
       }
@@ -7429,9 +7795,11 @@
       }
 
       function setMyMood(moodLabel) {
+        if (!isFeatureEnabled("mood")) return;
         myMood = moodLabel;
         localStorage.setItem(MOOD_KEY, myMood);
         highlightMoodChips();
+        syncIndependentFeaturesUI();
         if (moodsRef) moodsRef.child(senderRole).set(myMood);
       }
 
@@ -8865,14 +9233,12 @@
           await coupleFeatureRefs.screen.child("offerCandidates").remove();
           await coupleFeatureRefs.screen.child("answerCandidates").remove();
           await coupleFeatureRefs.screen.child("answer").remove();
-          await coupleFeatureRefs.screen
-            .child("offer")
-            .set({
-              type: offer.type,
-              sdp: offer.sdp,
-              from: senderRole,
-              ts: Date.now(),
-            });
+          await coupleFeatureRefs.screen.child("offer").set({
+            type: offer.type,
+            sdp: offer.sdp,
+            from: senderRole,
+            ts: Date.now(),
+          });
           document.getElementById("coupleScreenStatus").textContent =
             "Sharing your screen…";
         } catch (e) {
@@ -10456,22 +10822,45 @@
           const shell = document.getElementById("appShell");
           if (!shell) return;
           shell.classList.remove(...ALL_THEMES, "light-ui");
+          // Clear previously applied inline theme palette before choosing a new one.
+          ["--chat-outgoing","--chat-incoming","--chat-incoming-border","--chat-incoming-text","--chat-accent"].forEach((key) => shell.style.removeProperty(key));
           shell.classList.add(themeClass);
 
-          const savedWp = customImageUrl || localStorage.getItem(WALLPAPER_KEY);
-          if (themeClass === "theme-custom-wallpaper" && savedWp) {
-            shell.style.backgroundImage = `url("${savedWp}")`;
+          const extraTheme = EXTRA_THEMES.find((theme) => theme.class === themeClass);
+          if (extraTheme) {
+            shell.style.setProperty("--chat-outgoing", `linear-gradient(135deg, ${extraTheme.a}, ${extraTheme.b})`);
+            shell.style.setProperty("--chat-incoming", `color-mix(in srgb, ${extraTheme.a} 13%, rgba(12,16,28,.86))`);
+            shell.style.setProperty("--chat-incoming-border", `color-mix(in srgb, ${extraTheme.a} 38%, rgba(255,255,255,.14))`);
+            shell.style.setProperty("--chat-incoming-text", "#f8fafc");
+            shell.style.setProperty("--chat-accent", extraTheme.a);
+            shell.style.backgroundImage = `radial-gradient(ellipse at 12% 5%, ${extraTheme.a}35, transparent 43%), radial-gradient(ellipse at 90% 85%, ${extraTheme.b}2b, transparent 45%), linear-gradient(180deg, ${extraTheme.bg}, #080b14)`;
           } else {
-            shell.style.backgroundImage = "";
+            const legacyPalette = {
+              "theme-midnight-rose": ["#f43f5e","#6366f1","#10172a"],
+              "theme-ocean-mist": ["#0ea5e9","#2dd4bf","#0b2034"],
+              "theme-velvet-night": ["#a855f7","#f43f5e","#190e2b"],
+              "theme-daylight-cloud": ["#e879f9","#6366f1","#e7edf6"],
+              "theme-sunny-peach": ["#fb923c","#f472b6","#ffe6eb"],
+              "theme-dot-pattern": ["#fb7185","#818cf8","#090e1c"],
+              "theme-lattice-pattern": ["#818cf8","#f43f5e","#070b14"]
+            }[themeClass];
+            if (legacyPalette) {
+              shell.style.setProperty("--chat-outgoing", `linear-gradient(135deg, ${legacyPalette[0]}, ${legacyPalette[1]})`);
+              shell.style.setProperty("--chat-incoming", `color-mix(in srgb, ${legacyPalette[0]} 11%, rgba(255,255,255,.07))`);
+              shell.style.setProperty("--chat-incoming-border", `color-mix(in srgb, ${legacyPalette[0]} 30%, rgba(255,255,255,.14))`);
+              shell.style.setProperty("--chat-incoming-text", themeClass === "theme-daylight-cloud" || themeClass === "theme-sunny-peach" ? "#172033" : "#f1f5f9");
+              shell.style.setProperty("--chat-accent", legacyPalette[0]);
+            }
+            const savedWp = customImageUrl || localStorage.getItem(WALLPAPER_KEY);
+            if (themeClass === "theme-custom-wallpaper" && savedWp) shell.style.backgroundImage = `url("${savedWp}")`;
+            else if (!legacyPalette) shell.style.backgroundImage = "";
           }
 
-          if (LIGHT_THEMES.includes(themeClass)) {
-            shell.classList.add("light-ui");
-          }
-
+          if (LIGHT_THEMES.includes(themeClass)) shell.classList.add("light-ui");
           localStorage.setItem(THEME_KEY, themeClass);
+          renderExtraThemes();
           closeModal("themeModal");
-        } catch (e) {}
+        } catch (e) { console.warn("Theme apply failed", e); }
       }
 
       function handleWallpaperUpload(e) {
@@ -10857,6 +11246,7 @@
 
       function openModal(id) {
         if (id === "settingsModal") {
+          syncIndependentFeaturesUI();
           ["developerEmail", "developerAddress"].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.value = localStorage.getItem("pomi_" + id) || "";
@@ -11790,8 +12180,8 @@
           bubble.className =
             "relative px-3.5 py-2.5 rounded-2xl text-sm break-words " +
             (mine
-              ? "rounded-br-sm bg-gradient-to-br from-rose-500 via-pink-500 to-indigo-500 text-white shadow-lg shadow-rose-950/35"
-              : "received-bubble rounded-bl-sm bg-white/[0.08] backdrop-blur-md border border-white/12 text-slate-100 shadow-md shadow-black/20") +
+              ? "chat-bubble-sent rounded-br-sm text-white"
+              : "received-bubble rounded-bl-sm backdrop-blur-md") +
             (isExpired ? " vanish-expired" : "");
 
           if (m.replyTo && m.replyTo.preview) {
@@ -12909,6 +13299,7 @@
             localStorage.setItem(USER_PINS_KEY, JSON.stringify(userPins));
           });
         }
+        renderExtraThemes();
         const savedTheme = localStorage.getItem(THEME_KEY);
         if (savedTheme) applyTheme(savedTheme);
         applyWeatherCanvas(weatherCanvas);
@@ -14597,15 +14988,13 @@
           await ref.child("answer").remove();
           const offer = await coupleCallPc.createOffer();
           await coupleCallPc.setLocalDescription(offer);
-          await ref
-            .child("offer")
-            .set({
-              type: offer.type,
-              sdp: offer.sdp,
-              from: senderRole,
-              video: !!video,
-              ts: Date.now(),
-            });
+          await ref.child("offer").set({
+            type: offer.type,
+            sdp: offer.sdp,
+            from: senderRole,
+            video: !!video,
+            ts: Date.now(),
+          });
           document.getElementById("coupleCallStatus").textContent =
             "Calling partner…";
         } catch (e) {
@@ -15585,6 +15974,45 @@
         const shield = document.getElementById("privacyShield");
         if (shield) shield.classList.remove("active");
       }
+    </script>
+    <script>
+      function scrollToBottomSmooth() {
+        const box = document.getElementById("messagesBox");
+        if (box) {
+          box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+        }
+      }
+
+      (function initScrollDownButton() {
+        function bindScrollWatcher() {
+          const box = document.getElementById("messagesBox");
+          const btn = document.getElementById("scrollDownBtn");
+          if (!box || !btn) return;
+
+          const updateBtnVisibility = () => {
+            const distanceFromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
+            if (distanceFromBottom > 140) {
+              btn.classList.remove("hidden");
+            } else {
+              btn.classList.add("hidden");
+            }
+          };
+
+          box.addEventListener("scroll", updateBtnVisibility, { passive: true });
+          const observer = new MutationObserver(updateBtnVisibility);
+          const inner = document.getElementById("messagesInner");
+          if (inner) {
+            observer.observe(inner, { childList: true, subtree: true });
+          }
+          updateBtnVisibility();
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", bindScrollWatcher);
+        } else {
+          bindScrollWatcher();
+        }
+      })();
     </script>
   </body>
 </html>
